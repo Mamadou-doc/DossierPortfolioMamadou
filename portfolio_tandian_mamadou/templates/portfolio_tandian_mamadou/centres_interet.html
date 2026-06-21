@@ -1,0 +1,60 @@
+{% extends 'portfolio_tandian_mamadou/base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+
+<section class="text-center mb-4">
+    <h1 class="fw-bold">Centres d'intérêt</h1>
+    <p class="text-muted">
+        Ce qui me passionne en dehors de la data science
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="row g-4">
+        {% for centre in centres %}
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex flex-column">
+
+                    <h4 class="fw-bold mb-3">{{ centre.titre }}</h4>
+
+                    <p style="text-align: justify; flex-grow: 1;">{{ centre.description }}</p>
+
+                    {% if centre.media %}
+                    <div class="mt-3 text-center">
+                        {% with extension=centre.media.url|split:"."|last %}
+                            {% if extension == "jpg" or extension == "jpeg" or extension == "png" or extension == "gif" or extension == "webp" %}
+                                <img src="{{ centre.media.url }}" class="img-fluid rounded shadow-sm" alt="{{ centre.titre }}" style="max-height: 300px; object-fit: contain; width: 100%;">
+                            {% elif extension == "mp4" or extension == "webm" or extension == "mov" %}
+                                <video controls class="img-fluid rounded shadow-sm" style="max-height: 250px; width: 100%;">
+                                    <source src="{{ centre.media.url }}" type="video/{{ extension }}">
+                                </video>
+                            {% elif extension == "pdf" %}
+                                <a href="{{ centre.media.url }}" target="_blank" class="btn btn-outline-primary w-100">
+                                    📄 Voir le PDF
+                                </a>
+                            {% else %}
+                                <a href="{{ centre.media.url }}" target="_blank" class="btn btn-outline-secondary w-100">
+                                    📎 Télécharger
+                                </a>
+                            {% endif %}
+                        {% endwith %}
+                    </div>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">Aucun centre d'intérêt ajouté pour le moment.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

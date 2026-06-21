@@ -1,0 +1,162 @@
+{% extends 'portfolio_tandian_mamadou/base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+
+<!-- TITRE -->
+<section class="text-center mb-4">
+    <h1 class="fw-bold">Mes projets</h1>
+
+    <!-- BOUTONS DE FILTRE -->
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+        <button class="btn btn-dark filter-btn" data-filter="all">Tous</button>
+        <button class="btn btn-outline-dark filter-btn" data-filter="BUT1">BUT1</button>
+        <button class="btn btn-outline-dark filter-btn" data-filter="BUT2">BUT2</button>
+        <button class="btn btn-outline-dark filter-btn" data-filter="BUT3">BUT3</button>
+        <button class="btn btn-outline-dark filter-btn" data-filter="TRAITER">TRAITER</button>
+        <button class="btn btn-outline-dark filter-btn" data-filter="ANALYSER">ANALYSER</button>
+        <button class="btn btn-outline-dark filter-btn" data-filter="MODELISER">MODELISER</button>
+        <button class="btn btn-outline-dark filter-btn" data-filter="VALORISER">VALORISER</button>
+    </div>
+
+    <p class="text-muted">
+        Découvrez mes projets de Data Science, de l'analyse exploratoire aux modèles de machine learning avancés
+    </p>
+</section>
+
+<div class="container">
+
+    <!-- LISTE DES PROJETS -->
+    <div class="row">
+
+        {% for projet in projets %}
+        <div class="col-md-4 mb-4 project-card" data-aos="zoom-in">
+
+            <div class="card h-100 shadow-sm">
+
+                <!-- Image -->
+                <img src="{{ projet.image.url }}"
+                     class="card-img-top"
+                     alt="{{ projet.titre }}"
+                     style="height: 200px; object-fit: cover;">
+
+                <div class="card-body d-flex flex-column">
+
+                    <!-- Titre -->
+                    <h5 class="fw-bold">{{ projet.titre }}</h5>
+
+                    <!-- Types de projet (CATÉGORIES) -->
+                    <div class="mb-2">
+                        {% for t in projet.types.all %}
+                            <span class="skill-tag">{{ t.nom }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Description -->
+                    <p style="text-align: justify; margin-bottom: 8px;">
+                        {{ projet.description }}
+                    </p>
+
+                    <!-- DIFFICULTÉS (optionnel) -->
+                    {% if projet.difficultes %}
+                    <div class="mt-2 p-2" style="background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                        <strong class="text-warning">⚠️ Difficultés :</strong>
+                        <p class="mb-0" style="font-size: 0.95rem;">{{ projet.difficultes }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- RÉSOLUTION (optionnel) -->
+                    {% if projet.resolution %}
+                    <div class="mt-2 p-2" style="background: #d1ecf1; border-radius: 8px; border-left: 4px solid #17a2b8;">
+                        <strong class="text-info">💡 Résolution :</strong>
+                        <p class="mb-0" style="font-size: 0.95rem;">{{ projet.resolution }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- APPRENTISSAGES (optionnel) -->
+                    {% if projet.apprentissages %}
+                    <div class="mt-2 p-2" style="background: #d4edda; border-radius: 8px; border-left: 4px solid #28a745;">
+                        <strong class="text-success">📚 Ce que j'ai appris :</strong>
+                        <p class="mb-0" style="font-size: 0.95rem;">{{ projet.apprentissages }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- FICHIERS JOINTS -->
+                    {% if projet.fichiers.all %}
+                    <div class="mt-2">
+                        <strong class="text-muted">Fichiers :</strong>
+                        {% for fichier in projet.fichiers.all %}
+                            <a href="{{ fichier.fichier.url }}" target="_blank" class="badge bg-secondary text-decoration-none">
+                                {% if fichier.est_pdf %}📄{% elif fichier.est_excel %}📊{% elif fichier.est_code %}💻{% elif fichier.est_powerbi %}📈{% else %}📎{% endif %}
+                                {{ fichier.nom|default:fichier.fichier.name|cut:"projects/files/" }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Compétences techniques -->
+                    <div class="mb-2 mt-2">
+                        {% for skill in projet.competences|split:"," %}
+                            <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Tags CACHÉS POUR LE FILTRAGE -->
+                    <div class="project-tags d-none">
+                        {% for tag in projet.tags|split:"," %}
+                            <span class="tag">{{ tag|trim }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Bouton Code -->
+                    {% if projet.lien_code %}
+                    <a href="{{ projet.lien_code }}" target="_blank" class="btn btn-primary mt-3">
+                        🔗 Code
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">Aucun projet trouvé pour ce filtre.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- SCRIPT DE FILTRAGE -->
+<script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const projects = document.querySelectorAll(".project-card");
+
+    buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const filter = btn.dataset.filter;
+
+            buttons.forEach(b => b.classList.remove("btn-dark"));
+            buttons.forEach(b => b.classList.add("btn-outline-dark"));
+            btn.classList.remove("btn-outline-dark");
+            btn.classList.add("btn-dark");
+
+            projects.forEach(card => {
+                const tags = Array.from(card.querySelectorAll(".tag")).map(t => t.textContent.trim());
+                const types = Array.from(card.querySelectorAll(".skill-tag")).map(t => t.textContent.trim());
+
+                const allTags = [...tags, ...types];
+
+                if (filter === "all" || allTags.includes(filter)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}

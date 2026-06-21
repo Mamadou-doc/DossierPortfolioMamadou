@@ -1,0 +1,186 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - {{ home.nom|default:"Mamadou" }}</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <!-- Ton CSS -->
+    <link rel="stylesheet" href="{% static 'portfolio_tandian_mamadou/CSS/style.css' %}">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<!-- ========================= NAVBAR ========================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+
+        <!-- Nom -->
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+            {{ home.nom|default:"Mon Portfolio" }}
+        </a>
+
+        <!-- Bouton mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Liens -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Accueil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about' %}">À propos</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'formations' %}">Formation</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'experiences' %}">Expériences</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projets' %}">Projets</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'competences' %}">Compétences</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'objectifs' %}">Objectifs</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'centres_interet' %}">Centres d'intérêt</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                </li>
+
+                <!-- BOUTON DARK MODE -->
+                <li class="nav-item">
+                    <button id="darkModeToggle" class="btn btn-sm btn-outline-light ms-3">
+                        🌙
+                    </button>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ========================= CONTENU DES PAGES ========================= -->
+<main class="flex-grow-1" style="padding-top: 90px;">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <p class="mb-0">© {{ home.nom|default:"Mamadou" }} - {{ now|date:"Y" }}</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- SCRIPT DARK MODE -->
+<script>
+    const toggle = document.getElementById("darkModeToggle");
+    const body = document.body;
+
+    if (localStorage.getItem("darkMode") === "enabled") {
+        body.classList.add("dark-mode");
+    }
+
+    toggle.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+
+        if (body.classList.contains("dark-mode")) {
+            localStorage.setItem("darkMode", "enabled");
+        } else {
+            localStorage.setItem("darkMode", "disabled");
+        }
+    });
+</script>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+</script>
+
+<!-- BOUTON SCROLL VERS LE BAS -->
+<button id="scrollDownBtn" class="btn btn-primary position-fixed"
+        style="bottom: 30px; right: 30px; z-index: 999; border-radius: 50%; width: 50px; height: 50px;">
+    ↓
+</button>
+
+<script>
+    // Scroll vers le bas
+    document.getElementById('scrollDownBtn').addEventListener('click', function() {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    });
+
+    // Montrer/cacher le bouton selon la position
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('scrollDownBtn');
+        if (window.scrollY > 300) {
+            btn.style.display = 'block';
+        } else {
+            btn.style.display = 'none';
+        }
+    });
+</script>
+
+<!-- BOUTON SCROLL EN BAS -->
+<button id="scrollDownBtn" class="btn btn-primary position-fixed"
+        style="bottom: 30px; right: 30px; z-index: 999; border-radius: 50%; width: 55px; height: 55px;
+               font-size: 24px; display: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+    ↓
+</button>
+
+<script>
+    // Scroll vers le bas
+    const scrollBtn = document.getElementById('scrollDownBtn');
+
+    scrollBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    });
+
+    // Afficher/cacher selon la position
+    window.addEventListener('scroll', function() {
+        const scrollPosition = window.scrollY;
+        const totalHeight = document.body.scrollHeight - window.innerHeight;
+
+        if (scrollPosition > 300 && scrollPosition < totalHeight - 100) {
+            scrollBtn.style.display = 'block';
+        } else {
+            scrollBtn.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends 'portfolio_tandian_mamadou/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="text-center mb-4">
+    <h1 class="fw-bold">Pourquoi la Data ?</h1>
+    <p class="text-muted">
+        Mon parcours, mes motivations et ma vision du domaine
+    </p>
+</section>
+
+<div class="container">
+
+    {% if contenu %}
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <p style="text-align: justify; font-size: 1.1rem;">
+                    {{ contenu.contenu }}
+                </p>
+            </div>
+        </div>
+    {% else %}
+        <p class="text-center text-muted">Aucun contenu ajouté pour le moment.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

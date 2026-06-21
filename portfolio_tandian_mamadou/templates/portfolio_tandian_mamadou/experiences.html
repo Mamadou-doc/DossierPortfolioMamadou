@@ -1,0 +1,72 @@
+{% extends 'portfolio_tandian_mamadou/base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+
+<section class="text-center mb-4">
+    <h1 class="fw-bold">Expérience professionnelle</h1>
+    <p class="text-muted">
+        Mes expériences professionnelles dans le domaine de la data science et de l'analyse de données
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="row">
+        {% for exp in experiences %}
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <!-- Poste + année -->
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="fw-bold mb-0">{{ exp.poste }}</h4>
+                        <span class="text-muted">{{ exp.annee }}</span>
+                    </div>
+
+                    <!-- Entreprise -->
+                    <h6 class="text-primary mb-3">{{ exp.entreprise }}</h6>
+
+                    <!-- Description avec HTML (pour les listes à puces) -->
+                    <div style="text-align: justify; line-height: 1.8;">
+                        {{ exp.description|linebreaks|safe }}
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="d-flex flex-wrap mt-3">
+                        {% for skill in exp.competences|split:"," %}
+                            <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Fichiers joints -->
+                    {% if exp.piece_jointe %}
+                    <div class="mt-4">
+
+                        {% if exp.legende %}
+                            <p><strong>{{ exp.legende }}</strong></p>
+                        {% endif %}
+
+                        {% if exp.is_pdf %}
+                            <a href="{{ exp.piece_jointe.url }}" target="_blank" class="btn btn-outline-primary">
+                                📄 {{ exp.piece_jointe.name|cut:"experiences/" }}
+                            </a>
+                        {% else %}
+                            <img src="{{ exp.piece_jointe.url }}" class="img-fluid rounded shadow-sm" alt="Illustration">
+                        {% endif %}
+
+                    </div>
+                {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

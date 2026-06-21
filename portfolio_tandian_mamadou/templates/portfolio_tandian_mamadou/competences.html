@@ -1,0 +1,87 @@
+{% extends 'portfolio_tandian_mamadou/base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+
+<section class="text-center mb-4">
+    <h1 class="fw-bold">Compétences</h1>
+    <p class="text-muted">
+        Mes compétences techniques et personnelles dans le domaine de la data science
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="d-flex justify-content-center mb-4 gap-3 flex-wrap">
+        <button class="btn btn-dark" onclick="showTechnical()">Compétences techniques</button>
+        <button class="btn btn-outline-dark" onclick="showSoft()">Soft Skills</button>
+    </div>
+
+    <!-- TECHNIQUES -->
+    <div id="technical-section">
+
+        <div class="row">
+            {% for cat in categories %}
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+
+                        <h4 class="fw-bold mb-3">
+                            {{ cat.emoji }} {{ cat.nom }}
+                        </h4>
+
+                        <div class="d-flex flex-wrap">
+                            {% for skill in cat.competences|split:"," %}
+                                <span class="skill-tag">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- SOFT SKILLS -->
+    <div id="soft-section" style="display: none;">
+
+        <div class="row">
+            {% for soft in soft_skills %}
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+
+                        <h4 class="fw-bold mb-2">
+                            {{ soft.emoji }} {{ soft.nom }}
+                        </h4>
+
+                        <p style="text-align: justify;">
+                            {{ soft.description }}
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function showTechnical() {
+        document.getElementById("technical-section").style.display = "block";
+        document.getElementById("soft-section").style.display = "none";
+    }
+
+    function showSoft() {
+        document.getElementById("technical-section").style.display = "none";
+        document.getElementById("soft-section").style.display = "block";
+    }
+</script>
+
+{% endblock %}
