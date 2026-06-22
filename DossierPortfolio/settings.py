@@ -14,7 +14,12 @@ SECRET_KEY = 'django-insecure-coz7rwee#*4wt9=c@n9q-o4l_3$_nf%#c1yr!q$r&00*deayd6
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['mamadouportfolio.onrender.com', '127.0.0.1', 'localhost']
+ALLOWED_HOSTS = [
+    'portfoliomamadoutandian.onrender.com',
+    'mamadouportfolio.onrender.com',
+    '127.0.0.1',
+    'localhost'
+]
 
 # Application definition
 INSTALLED_APPS = [
