@@ -1,0 +1,1 @@
+default_app_config = 'portfolio_tandian_mamadou.apps.PortfolioTandianMamadouConfig'
